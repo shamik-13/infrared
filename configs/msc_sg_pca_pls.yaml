@@ -1,0 +1,27 @@
+experiment_name: msc_sg_pca_pls
+data_dir: raw_data
+output_dir: output
+random_state: 42
+
+preprocessing:
+  - name: msc
+    params: {}
+  - name: savgol
+    params:
+      window_length: 11
+      polyorder: 2
+      deriv: 1
+
+dim_reduction:
+  name: pca
+  params:
+    n_components: 20
+
+model:
+  name: pls
+  params:
+    n_components: 10
+
+cv:
+  n_splits: 5
+  group_by_species: true

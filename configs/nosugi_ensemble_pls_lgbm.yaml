@@ -1,0 +1,53 @@
+experiment_name: nosugi_ensemble_pls_lgbm
+data_dir: raw_data
+output_dir: output
+random_state: 42
+
+data_filter:
+  exclude_species:
+    - ベイスギ
+
+pipelines:
+  - name: pls7
+    preprocessing:
+      - name: snv
+        params: {}
+      - name: savgol
+        params: {window_length: 11, polyorder: 2, deriv: 1}
+    dim_reduction: {name: none, params: {}}
+    model: {name: pls, params: {n_components: 7}}
+
+  - name: pls10
+    preprocessing:
+      - name: snv
+        params: {}
+      - name: savgol
+        params: {window_length: 11, polyorder: 2, deriv: 1}
+    dim_reduction: {name: none, params: {}}
+    model: {name: pls, params: {n_components: 10}}
+
+  - name: xgb_pca30
+    preprocessing:
+      - name: snv
+        params: {}
+      - name: savgol
+        params: {window_length: 11, polyorder: 2, deriv: 1}
+    dim_reduction: {name: pca, params: {n_components: 30}}
+    model:
+      name: xgb
+      params: {n_estimators: 300, max_depth: 4, learning_rate: 0.1, subsample: 0.8, colsample_bytree: 0.8, random_state: 42}
+
+  - name: lgbm_pca30
+    preprocessing:
+      - name: snv
+        params: {}
+      - name: savgol
+        params: {window_length: 11, polyorder: 2, deriv: 1}
+    dim_reduction: {name: pca, params: {n_components: 30}}
+    model:
+      name: lgbm
+      params: {n_estimators: 300, max_depth: 4, learning_rate: 0.1, subsample: 0.8, colsample_bytree: 0.8, num_leaves: 31, random_state: 42}
+
+cv:
+  n_splits: 5
+  group_by_species: false

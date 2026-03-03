@@ -1,0 +1,66 @@
+experiment_name: ensemble_pls_xgb
+data_dir: raw_data
+output_dir: output
+random_state: 42
+
+pipelines:
+  - name: snv_sg_pls20
+    preprocessing:
+      - name: snv
+        params: {}
+      - name: savgol
+        params:
+          window_length: 11
+          polyorder: 2
+          deriv: 1
+    dim_reduction:
+      name: none
+      params: {}
+    model:
+      name: pls
+      params:
+        n_components: 20
+
+  - name: msc_sg_pls20
+    preprocessing:
+      - name: msc
+        params: {}
+      - name: savgol
+        params:
+          window_length: 11
+          polyorder: 2
+          deriv: 1
+    dim_reduction:
+      name: none
+      params: {}
+    model:
+      name: pls
+      params:
+        n_components: 20
+
+  - name: snv_sg_pca50_xgb
+    preprocessing:
+      - name: snv
+        params: {}
+      - name: savgol
+        params:
+          window_length: 11
+          polyorder: 2
+          deriv: 1
+    dim_reduction:
+      name: pca
+      params:
+        n_components: 50
+    model:
+      name: xgb
+      params:
+        n_estimators: 300
+        max_depth: 4
+        learning_rate: 0.1
+        subsample: 0.8
+        colsample_bytree: 0.8
+        random_state: 42
+
+cv:
+  n_splits: 5
+  group_by_species: false

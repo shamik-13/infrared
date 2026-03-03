@@ -1,0 +1,82 @@
+experiment_name: ensemble_top2_3way_weighted
+data_dir: raw_data
+output_dir: output
+random_state: 42
+
+target_transform: sqrt
+
+ensemble_weights: [0.724, 0.114, 0.161]
+
+pipelines:
+  - name: snv_sg1w9_ws35_pls7
+    preprocessing:
+      - name: snv
+        params: {}
+      - name: savgol
+        params:
+          window_length: 9
+          polyorder: 2
+          deriv: 1
+      - name: wavelength_select
+        params:
+          strategy: top_pct
+          pct: 35
+          n_components: 7
+    dim_reduction:
+      name: none
+      params: {}
+    model:
+      name: pls
+      params:
+        n_components: 7
+
+  - name: msc_sg2w21_ws40_pls7
+    preprocessing:
+      - name: msc
+        params: {}
+      - name: savgol
+        params:
+          window_length: 21
+          polyorder: 3
+          deriv: 2
+      - name: wavelength_select
+        params:
+          strategy: top_pct
+          pct: 40
+          n_components: 7
+    dim_reduction:
+      name: none
+      params: {}
+    model:
+      name: pls
+      params:
+        n_components: 7
+
+  - name: snv_concat_ws50_pls7
+    preprocessing:
+      - name: snv
+        params: {}
+      - name: concat_derivs
+        params:
+          configs:
+            - window_length: 11
+              polyorder: 2
+              deriv: 1
+            - window_length: 21
+              polyorder: 3
+              deriv: 2
+      - name: wavelength_select
+        params:
+          strategy: top_pct
+          pct: 50
+          n_components: 7
+    dim_reduction:
+      name: none
+      params: {}
+    model:
+      name: pls
+      params:
+        n_components: 7
+
+cv:
+  strategy: loso

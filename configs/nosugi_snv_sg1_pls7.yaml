@@ -1,0 +1,30 @@
+experiment_name: nosugi_snv_sg1_pls7
+data_dir: raw_data
+output_dir: output
+random_state: 42
+
+data_filter:
+  exclude_species:
+    - ベイスギ
+
+preprocessing:
+  - name: snv
+    params: {}
+  - name: savgol
+    params:
+      window_length: 11
+      polyorder: 2
+      deriv: 1
+
+dim_reduction:
+  name: none
+  params: {}
+
+model:
+  name: pls
+  params:
+    n_components: 7
+
+cv:
+  n_splits: 5
+  group_by_species: false

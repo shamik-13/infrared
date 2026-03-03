@@ -1,0 +1,32 @@
+experiment_name: sweep_snv_sg1w9_ws35_pls7
+data_dir: raw_data
+output_dir: output
+random_state: 42
+
+target_transform: sqrt
+
+preprocessing:
+  - name: snv
+    params: {}
+  - name: savgol
+    params:
+      window_length: 9
+      polyorder: 2
+      deriv: 1
+  - name: wavelength_select
+    params:
+      strategy: top_pct
+      pct: 35
+      n_components: 7
+
+dim_reduction:
+  name: none
+  params: {}
+
+model:
+  name: pls
+  params:
+    n_components: 7
+
+cv:
+  strategy: loso
